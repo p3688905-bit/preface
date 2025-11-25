@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>蘭亭集序與蕭翼傳奇 | 完整全集</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Noto Serif TC', serif;
+            background-color: #fdfbf7;
+            color: #2c3e50;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zM32 63c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm57-13c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23d1d5db' fill-opacity='0.2' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+        .calligraphy-font {
+            font-family: 'Ma Shan Zheng', cursive;
+        }
+        .card-flip {
+            perspective: 1000px;
+        }
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .card-flip:hover .card-inner {
+            transform: rotateY(180deg);
+        }
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 0.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .card-back {
+            transform: rotateY(180deg);
+            background-color: #4a5568; 
+            color: white;
+        }
+        .tab-content {
+            animation: fadeIn 0.5s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .highlight-box {
+            border-left: 4px solid #d97706;
+            background-color: #fffbeb;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        .annotation-key {
+            color: #b45309;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-stone-900 text-amber-50 p-6 shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <div>
+                <h1 class="text-2xl md:text-4xl calligraphy-font tracking-wider">蘭亭集序與蕭翼傳奇</h1>
+                <p class="text-xs md:text-sm opacity-80 mt-1">魏晉風度 · 天下第一行書 · 歷史公案</p>
+            </div>
+            <nav class="hidden md:flex space-x-6 font-bold text-sm">
+                <button onclick="scrollToSection('intro')" class="hover:text-amber-400 transition">背景</button>
+                <button onclick="scrollToSection('structure')" class="hover:text-amber-400 transition">結構與特色</button>
+                <button onclick="scrollToSection('analysis')" class="hover:text-amber-400 transition">文本賞析</button>
+                <button onclick="scrollToSection('story')" class="hover:text-amber-400 transition">蕭翼賺蘭亭</button>
+            </nav>
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-amber-50" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden mt-4 bg-stone-800 rounded p-4">
+            <div class="flex flex-col space-y-2">
+                <button onclick="scrollToSection('intro')" class="text-left py-2 border-b border-stone-700">背景</button>
+                <button onclick="scrollToSection('structure')" class="text-left py-2 border-b border-stone-700">結構與特色</button>
+                <button onclick="scrollToSection('analysis')" class="text-left py-2 border-b border-stone-700">文本賞析</button>
+                <button onclick="scrollToSection('story')" class="text-left py-2">蕭翼賺蘭亭</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8 flex-grow space-y-16">
+
+        <!-- Section 1: Background -->
+        <section id="intro" class="scroll-mt-24">
+            <div class="text-center mb-10">
+                <span class="bg-stone-200 text-stone-800 px-3 py-1 rounded-full text-sm font-bold uppercase tracking-wide">第一部分</span>
+                <h2 class="text-3xl font-bold mt-4 mb-2 text-stone-800">歷史與寫作背景</h2>
+                <div class="w-16 h-1 bg-amber-600 mx-auto"></div>
+            </div>
+
+            <!-- Source and Gist -->
+            <div class="bg-amber-100 border-l-4 border-amber-600 p-6 rounded-r-lg shadow-sm mb-8">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="text-xl font-bold text-amber-900 mb-2 flex items-center">
+                            <i data-lucide="book" class="mr-2"></i> 出處
+                        </h3>
+                        <p class="text-stone-800 font-serif text-lg">
+                            本文選自<strong>《晉書．王羲之列傳》</strong>。
+                        </p>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-amber-900 mb-2 flex items-center">
+                            <i data-lucide="target" class="mr-2"></i> 意旨
+                        </h3>
+                        <p class="text-stone-800 font-serif text-lg">
+                            全文記敘蘭亭<strong>雅集</strong>的盛況，並抒發對<strong>世事無常</strong>、<strong>人生短暫</strong>的感慨。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Writing Background -->
+            <div class="bg-white p-6 rounded-lg shadow-md mb-12 border border-stone-200">
+                <h3 class="text-2xl font-bold mb-6 text-stone-800 flex items-center justify-center border-b pb-3 border-stone-100">
+                    <i data-lucide="pen-line" class="mr-3 text-amber-600"></i> 寫作背景
+                </h3>
+                <div class="grid md:grid-cols-2 gap-6 text-gray-700">
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <span class="font-bold text-amber-700 min-w-[3rem]">時間：</span>
+                            <span>東晉穆帝永和九年（西元353年），暮春三月初三（上巳節）。</span>
+                        </div>
+                        <div class="flex items-start">
+                            <span class="font-bold text-amber-700 min-w-[3rem]">地點：</span>
+                            <span>會稽山陰（今浙江紹興）之蘭亭。</span>
+                        </div>
+                        <div class="flex items-start">
+                            <span class="font-bold text-amber-700 min-w-[3rem]">事由：</span>
+                            <span><strong>修禊（ㄒㄧㄡ ㄒㄧˋ）：</strong>古代民俗於農曆三月上巳日，臨水洗濯，藉以祓除不祥。</span>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <span class="font-bold text-amber-700 min-w-[3rem]">人物：</span>
+                            <span>王羲之與謝安、孫綽等名士四十二人。所謂「群賢畢至，少長咸集」。</span>
+                        </div>
+                        <div class="flex items-start">
+                            <span class="font-bold text-amber-700 min-w-[3rem]">經過：</span>
+                            <span>眾人列坐於曲水兩旁，酒杯順流而下（<strong>流觴曲水</strong>），停在誰面前，誰就取杯飲酒賦詩。不成詩者罰酒三斗。</span>
+                        </div>
+                        <div class="flex items-start">
+                            <span class="font-bold text-amber-700 min-w-[3rem]">成果：</span>
+                            <span>當日成詩37首，彙編成《蘭亭集》。眾人推舉王羲之為此集作序，即為本篇〈蘭亭集序〉。</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Political Context -->
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold mb-4 text-amber-800 flex items-center"><i data-lucide="flag" class="mr-2"></i> 魏晉南北朝：政治黑暗期</h3>
+                    <div class="space-y-4 text-gray-700">
+                        <div class="highlight-box">
+                            <h4 class="font-bold">動盪的歷史進程</h4>
+                            <ul class="list-disc pl-5 text-sm">
+                                <li><strong>三國時代：</strong>群雄並起。</li>
+                                <li><strong>八王之亂：</strong>西晉元氣大傷。</li>
+                                <li><strong>五胡亂華：</strong>北方民族趁勢興起。</li>
+                                <li><strong>永嘉之亂：</strong>西晉滅亡，衣冠南渡。</li>
+                            </ul>
+                        </div>
+                        <div class="highlight-box">
+                            <h4 class="font-bold">世族社會與專權</h4>
+                            <p class="text-sm">「上品無寒門，下品無世族」。王、庾、謝、桓四大家族壟斷實權。當時有「王與馬，共天下」之說（王氏家族與司馬皇室平起平坐）。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cultural Context -->
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold mb-4 text-amber-800 flex items-center"><i data-lucide="feather" class="mr-2"></i> 士大夫的生命態度</h3>
+                    <p class="mb-4 text-gray-700">外在環境險惡（戰亂、瘟疫），加上專權統治，士人難以表達真正意志。生命隨時可能消逝，促成了獨特的魏晉風度。</p>
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div class="bg-stone-100 p-3 rounded text-center">
+                            <h5 class="font-bold text-stone-800">玄學興盛</h5>
+                            <p class="text-xs text-gray-600">追求哲學思考</p>
+                        </div>
+                        <div class="bg-stone-100 p-3 rounded text-center">
+                            <h5 class="font-bold text-stone-800">寄情山水</h5>
+                            <p class="text-xs text-gray-600">尋求出世之樂</p>
+                        </div>
+                        <div class="bg-stone-100 p-3 rounded text-center">
+                            <h5 class="font-bold text-stone-800">及時行樂</h5>
+                            <p class="text-xs text-gray-600">藥、酒、隱逸</p>
+                        </div>
+                        <div class="bg-stone-100 p-3 rounded text-center">
+                            <h5 class="font-bold text-stone-800">竹林七賢</h5>
+                            <p class="text-xs text-gray-600">阮籍、嵇康、劉伶等</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600 border-t pt-2">
+                        <strong>竹林七賢態度各異：</strong>阮籍、劉伶、嵇康不合作（嵇康被殺，阮籍佯狂）；山濤、王戎則投靠朝廷。
+                    </p>
+                </div>
+            </div>
+
+            <!-- Author Info Flip Cards -->
+            <div class="mt-8">
+                <h3 class="text-xl font-bold mb-4 text-center">核心人物介紹 (點擊翻轉)</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 h-48">
+                    <!-- Wang Xizhi -->
+                    <div class="card-flip w-full h-full cursor-pointer">
+                        <div class="card-inner bg-amber-50 shadow rounded-lg border border-stone-300">
+                            <div class="card-front">
+                                <h4 class="text-xl font-bold text-stone-900">王羲之</h4>
+                                <span class="text-sm text-stone-600">序文作者</span>
+                            </div>
+                            <div class="card-back bg-stone-800 text-white">
+                                <p class="text-xs md:text-sm p-2">出身望族，曾任右將軍、會稽內史。為迴避政治鬥爭來到會稽。在蘭亭雅集寫下天下第一行書。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Xie An -->
+                    <div class="card-flip w-full h-full cursor-pointer">
+                        <div class="card-inner bg-amber-50 shadow rounded-lg border border-stone-300">
+                            <div class="card-front">
+                                <h4 class="text-xl font-bold text-stone-900">謝安</h4>
+                                <span class="text-sm text-stone-600">與會名士</span>
+                            </div>
+                            <div class="card-back bg-stone-800 text-white">
+                                <p class="text-xs md:text-sm p-2">字安石，世稱謝太傅。早年隱居，年四十始出仕。於淝水之戰大破苻堅百萬大軍。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Sun Chuo -->
+                    <div class="card-flip w-full h-full cursor-pointer">
+                        <div class="card-inner bg-amber-50 shadow rounded-lg border border-stone-300">
+                            <div class="card-front">
+                                <h4 class="text-xl font-bold text-stone-900">孫綽</h4>
+                                <span class="text-sm text-stone-600">玄言詩人</span>
+                            </div>
+                            <div class="card-back bg-stone-800 text-white">
+                                <p class="text-xs md:text-sm p-2">字興公，著名玄言詩人。此次雅集，王羲之撰〈前序〉，孫綽則負責寫〈後序〉。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Gathering -->
+                    <div class="card-flip w-full h-full cursor-pointer">
+                        <div class="card-inner bg-amber-50 shadow rounded-lg border border-stone-300">
+                            <div class="card-front">
+                                <h4 class="text-xl font-bold text-stone-900">蘭亭雅集</h4>
+                                <span class="text-sm text-stone-600">東晉永和九年</span>
+                            </div>
+                            <div class="card-back bg-stone-800 text-white">
+                                <p class="text-xs md:text-sm p-2">40餘名士於會稽山陰蘭亭舉行「修禊」。飲酒賦詩，編成《蘭亭集》，此文即為詩集之序。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Structure & Artistry (NEWLY ADDED) -->
+        <section id="structure" class="scroll-mt-24">
+            <div class="text-center mb-10">
+                <span class="bg-stone-200 text-stone-800 px-3 py-1 rounded-full text-sm font-bold uppercase tracking-wide">第二部分</span>
+                <h2 class="text-3xl font-bold mt-4 mb-2 text-stone-800">結構、特色與鑑賞</h2>
+                <div class="w-16 h-1 bg-amber-600 mx-auto"></div>
+            </div>
+
+            <!-- Full Text Structure Table -->
+            <div class="bg-white p-8 rounded-lg shadow-lg mb-10 border border-stone-200">
+                <h3 class="text-2xl font-bold mb-6 text-center text-stone-800">【全文結構表】</h3>
+                <div class="flex flex-col md:flex-row justify-between items-stretch gap-4">
+                    <!-- Part 1 -->
+                    <div class="flex-1 bg-green-50 border-t-4 border-green-500 p-4 rounded shadow-sm flex flex-col">
+                        <div class="text-center font-bold text-green-800 text-xl mb-2">敘事・寫景</div>
+                        <div class="text-center text-stone-600 text-sm mb-4">第一、二段</div>
+                        <ul class="text-sm text-gray-700 space-y-2 flex-grow">
+                            <li>● 記蘭亭集會之盛況</li>
+                            <li>● 寫環境清幽、遊宴之樂</li>
+                            <li>● <strong>關鍵字：</strong>群賢畢至、流觴曲水、遊目騁懷</li>
+                        </ul>
+                        <div class="mt-4 text-center font-bold text-green-600 text-2xl border-t border-green-200 pt-2">樂</div>
+                    </div>
+
+                    <div class="hidden md:flex items-center justify-center text-stone-400">
+                        <i data-lucide="arrow-right" size="24"></i>
+                    </div>
+                    <div class="md:hidden flex items-center justify-center text-stone-400 py-2">
+                        <i data-lucide="arrow-down" size="24"></i>
+                    </div>
+
+                    <!-- Part 2 -->
+                    <div class="flex-1 bg-slate-50 border-t-4 border-slate-500 p-4 rounded shadow-sm flex flex-col">
+                        <div class="text-center font-bold text-slate-800 text-xl mb-2">抒情・議論</div>
+                        <div class="text-center text-stone-600 text-sm mb-4">第三段</div>
+                        <ul class="text-sm text-gray-700 space-y-2 flex-grow">
+                            <li>● 由樂轉悲（轉折）</li>
+                            <li>● 感嘆好景不常、修短隨化</li>
+                            <li>● <strong>關鍵字：</strong>死生亦大、豈不痛哉</li>
+                        </ul>
+                        <div class="mt-4 text-center font-bold text-slate-600 text-2xl border-t border-slate-200 pt-2">悲</div>
+                    </div>
+
+                    <div class="hidden md:flex items-center justify-center text-stone-400">
+                        <i data-lucide="arrow-right" size="24"></i>
+                    </div>
+                    <div class="md:hidden flex items-center justify-center text-stone-400 py-2">
+                        <i data-lucide="arrow-down" size="24"></i>
+                    </div>
+
+                    <!-- Part 3 -->
+                    <div class="flex-1 bg-amber-50 border-t-4 border-amber-500 p-4 rounded shadow-sm flex flex-col">
+                        <div class="text-center font-bold text-amber-800 text-xl mb-2">議論・作結</div>
+                        <div class="text-center text-stone-600 text-sm mb-4">第四段</div>
+                        <ul class="text-sm text-gray-700 space-y-2 flex-grow">
+                            <li>● 批判莊子虛無觀點</li>
+                            <li>● 說明作序緣由，期盼共鳴</li>
+                            <li>● <strong>關鍵字：</strong>一死生為虛誕、有感於斯文</li>
+                        </ul>
+                        <div class="mt-4 text-center font-bold text-amber-600 text-2xl border-t border-amber-200 pt-2">悟</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Writing Characteristics -->
+                <div class="bg-stone-100 p-6 rounded-lg">
+                    <h3 class="text-xl font-bold mb-4 text-stone-800 flex items-center"><i data-lucide="edit-3" class="mr-2"></i> 寫作特色</h3>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start">
+                            <span class="bg-stone-300 text-stone-800 text-xs font-bold px-2 py-1 rounded mr-2 mt-1">敘議結合</span>
+                            <span>前半部敘事寫景，後半部抒情議論，層次分明，過渡自然。</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="bg-stone-300 text-stone-800 text-xs font-bold px-2 py-1 rounded mr-2 mt-1">駢散並用</span>
+                            <span>句式整散結合，既有駢文的對仗工整，又有散文的流暢自然，讀來朗朗上口。</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="bg-stone-300 text-stone-800 text-xs font-bold px-2 py-1 rounded mr-2 mt-1">情景交融</span>
+                            <span>將良辰美景與內心的喜怒哀樂緊密結合，觸景生情。</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="bg-stone-300 text-stone-800 text-xs font-bold px-2 py-1 rounded mr-2 mt-1">哲理深邃</span>
+                            <span>從聚會之樂昇華到對生命本體的哲學思考。</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Textual Appreciation -->
+                <div class="bg-stone-800 text-amber-50 p-6 rounded-lg">
+                    <h3 class="text-xl font-bold mb-4 text-amber-400 flex items-center"><i data-lucide="sparkles" class="mr-2"></i> 文本鑑賞</h3>
+                    <div class="space-y-4 text-sm leading-relaxed text-stone-300">
+                        <p>
+                            《蘭亭集序》不僅是一篇優美的遊宴序文，更是一篇探討<strong>生命哲學</strong>的傑作。文章由「樂」入題，描繪了天朗氣清、惠風和暢的春日美景，展現了魏晉名士的瀟灑風度。
+                        </p>
+                        <p>
+                            然而，作者筆鋒一轉，從歡樂中體悟到<strong>「修短隨化，終期於盡」</strong>的悲涼。這是對生命有限性的深刻焦慮。但王羲之並未因此陷入虛無，反而批評莊子「一死生」的觀點是「虛誕」。
+                        </p>
+                        <p>
+                            最終，他選擇以文字記錄當下，讓<strong>「後之覽者」</strong>能跨越時空，與前人產生共鳴。這展現了文學抵抗時間消逝的力量，也是本文千古流傳的魅力所在。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Text Analysis -->
+        <section id="analysis" class="scroll-mt-24">
+            <div class="text-center mb-8">
+                <span class="bg-stone-200 text-stone-800 px-3 py-1 rounded-full text-sm font-bold uppercase tracking-wide">第三部分</span>
+                <h2 class="text-3xl font-bold mt-4 mb-2">逐段文本深度解析</h2>
+                <p class="text-gray-600">逐段語譯與重點註釋</p>
+            </div>
+
+            <!-- Visual Elements Grid -->
+            <div class="grid md:grid-cols-3 gap-4 mb-8">
+                <div class="bg-white p-4 rounded border-l-4 border-green-600 shadow-sm hover:shadow-md transition">
+                    <h4 class="font-bold text-green-800 flex items-center"><i data-lucide="mountain" class="w-4 h-4 mr-2"></i> 環境與景觀</h4>
+                    <p class="text-sm mt-2 text-gray-600">
+                        <span class="font-bold text-stone-800">崇山峻嶺：</span>高聳巍峨，顯示自然壯麗。<br>
+                        <span class="font-bold text-stone-800">茂林修竹：</span>生機盎然。<br>
+                        <span class="font-bold text-stone-800">清流激湍：</span>動感清新，映帶左右。
+                    </p>
+                </div>
+                <div class="bg-white p-4 rounded border-l-4 border-blue-600 shadow-sm hover:shadow-md transition">
+                    <h4 class="font-bold text-blue-800 flex items-center"><i data-lucide="waves" class="w-4 h-4 mr-2"></i> 活動與氛圍</h4>
+                    <p class="text-sm mt-2 text-gray-600">
+                        <span class="font-bold text-stone-800">流觴曲水：</span>源於修禊習俗，酒杯順流而下，充滿詩意。<br>
+                        <span class="font-bold text-stone-800">暢敘幽情：</span>雖無絲竹管弦，一觴一詠足矣。
+                    </p>
+                </div>
+                <div class="bg-white p-4 rounded border-l-4 border-purple-600 shadow-sm hover:shadow-md transition">
+                    <h4 class="font-bold text-purple-800 flex items-center"><i data-lucide="moon" class="w-4 h-4 mr-2"></i> 哲思與對比</h4>
+                    <p class="text-sm mt-2 text-gray-600">
+                        <span class="font-bold text-stone-800">俯仰一世：</span>從宇宙看生命短暫。<br>
+                        <span class="font-bold text-stone-800">天地無窮 vs 浮生若夢：</span>形成強烈對比，引發「死生亦大」的感嘆。
+                    </p>
+                </div>
+            </div>
+
+            <!-- Tabs for Text Analysis -->
+            <div class="flex flex-wrap justify-center gap-2 mb-4">
+                <button onclick="openTab('para1')" class="tab-btn bg-stone-800 text-white px-4 py-2 rounded hover:bg-stone-700 active-tab" id="btn-para1">第一段：聚會之樂</button>
+                <button onclick="openTab('para2')" class="tab-btn bg-stone-200 text-stone-700 px-4 py-2 rounded hover:bg-stone-300" id="btn-para2">第二段：耳目之娛</button>
+                <button onclick="openTab('para3')" class="tab-btn bg-stone-200 text-stone-700 px-4 py-2 rounded hover:bg-stone-300" id="btn-para3">第三段：生死之悲</button>
+                <button onclick="openTab('para4')" class="tab-btn bg-stone-200 text-stone-700 px-4 py-2 rounded hover:bg-stone-300" id="btn-para4">第四段：古今共鳴</button>
+            </div>
+
+            <div class="bg-white p-6 md:p-10 rounded-lg shadow-inner border border-stone-200 min-h-[400px]">
+                
+                <!-- Paragraph 1 -->
+                <div id="para1" class="tab-content block">
+                    <h3 class="text-2xl calligraphy-font mb-4 border-b pb-2 text-stone-800">第一段：記敘蘭亭修禊之盛況</h3>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <!-- Text & Annotations -->
+                        <div class="space-y-4">
+                            <div class="bg-orange-100 border-l-4 border-orange-500 p-4 rounded mb-4">
+                                <h5 class="font-bold text-orange-800">段落主旨</h5>
+                                <p class="text-sm text-orange-900">點明聚會的時間、地點、事由與人物，鋪陳「樂」的基調。</p>
+                            </div>
+                            <p class="text-lg leading-loose text-gray-800 font-serif bg-stone-50 p-4 rounded border-l-4 border-amber-500">
+                                永和九年，歲在癸丑，暮春之初，會於會稽山陰之蘭亭，脩褉事也。群賢畢至，少長咸集。
+                            </p>
+                            <div class="bg-white p-4 rounded border border-stone-200">
+                                <h4 class="font-bold mb-2 text-stone-700 flex items-center"><i data-lucide="book-open" class="w-4 h-4 mr-2"></i> 重點註釋</h4>
+                                <ul class="text-sm space-y-2 text-gray-600">
+                                    <li><span class="annotation-key">暮春：</span>春季最後一個月，即農曆三月。</li>
+                                    <li><span class="annotation-key">會稽山陰：</span>會稽郡山陰縣（今浙江紹興）。</li>
+                                    <li><span class="annotation-key">脩禊（ㄒㄧㄡ ㄒㄧˋ）：</span>古代於春秋兩季在水邊舉行的祭祀，此指「春禊」，於農曆三月上巳日（三月初三），臨水洗濯，藉以祓除不祥。</li>
+                                    <li><span class="annotation-key">咸：</span>都、全。</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <!-- Translation -->
+                        <div class="space-y-4">
+                            <div class="bg-amber-50 p-6 rounded-lg h-full">
+                                <h4 class="font-bold mb-3 text-amber-800 border-b border-amber-200 pb-2">【完整語譯】</h4>
+                                <p class="text-gray-700 leading-relaxed">
+                                    東晉穆帝永和九年（西元353年），歲次癸丑，春末三月初，大家聚集於會稽郡山陰縣的蘭亭，為了舉行修禊儀式。眾多賢達之士全都會集，年少的、年長的都齊聚一堂。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paragraph 2 -->
+                <div id="para2" class="tab-content hidden">
+                    <h3 class="text-2xl calligraphy-font mb-4 border-b pb-2 text-stone-800">第二段：描寫環境之雅與遊宴之樂</h3>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <!-- Text & Annotations -->
+                        <div class="space-y-4">
+                            <div class="bg-orange-100 border-l-4 border-orange-500 p-4 rounded mb-4">
+                                <h5 class="font-bold text-orange-800">段落主旨</h5>
+                                <p class="text-sm text-orange-900">描繪蘭亭景物清幽，以及眾人飲酒賦詩、極視聽之娛的快樂。</p>
+                            </div>
+                            <p class="text-lg leading-loose text-gray-800 font-serif bg-stone-50 p-4 rounded border-l-4 border-amber-500">
+                                此地有崇山峻嶺，茂林脩竹，又有清流激湍，映帶左右，引以為流觴曲水，列坐其次。雖無絲竹管絃之盛，一觴一詠，亦足以暢敘幽情。是日也，天朗氣清，惠風和暢。仰觀宇宙之大，府察品類之盛，所以遊日騁懷，足以極視聽之娛，信可樂也。
+                            </p>
+                            <div class="bg-white p-4 rounded border border-stone-200">
+                                <h4 class="font-bold mb-2 text-stone-700 flex items-center"><i data-lucide="book-open" class="w-4 h-4 mr-2"></i> 重點註釋</h4>
+                                <ul class="text-sm space-y-2 text-gray-600">
+                                    <li><span class="annotation-key">脩竹：</span>修長高直的竹子。</li>
+                                    <li><span class="annotation-key">映帶：</span>景物互相襯托照映。</li>
+                                    <li><span class="annotation-key">流觴曲水：</span>將酒杯放置上游，順流而下，停在誰面前，誰就取杯飲酒。</li>
+                                    <li><span class="annotation-key">絲竹管絃：</span>代指音樂。</li>
+                                    <li><span class="annotation-key">遊目騁懷：</span>放眼觀覽，舒展胸懷。</li>
+                                    <li><span class="annotation-key">信：</span>實在、的確。</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <!-- Translation -->
+                        <div class="space-y-4">
+                            <div class="bg-amber-50 p-6 rounded-lg h-full">
+                                <h4 class="font-bold mb-3 text-amber-800 border-b border-amber-200 pb-2">【完整語譯】</h4>
+                                <p class="text-gray-700 leading-relaxed mb-4">
+                                    這裡有高大陡峭的山嶺、茂密的樹林、修長的竹子，又有清澈湍急的溪流，波光與周邊景致互相映照。大家引水作為流觴曲水，排列坐在水邊。雖然沒有音樂演奏的盛況，但一邊飲酒一邊吟詩，也足以盡情舒發幽雅的情懷。
+                                </p>
+                                <p class="text-gray-700 leading-relaxed">
+                                    這一天，天色晴朗，空氣清新，春風和暖舒暢。抬頭看宇宙浩瀚，低頭看萬物繁盛，這一切供人放眼觀覽、舒展胸懷，足以讓人盡情享受耳目之樂，實在是快樂啊。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paragraph 3 -->
+                <div id="para3" class="tab-content hidden">
+                    <h3 class="text-2xl calligraphy-font mb-4 border-b pb-2 text-stone-800">第三段：感嘆人生苦短，死生無常</h3>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <!-- Text & Annotations -->
+                        <div class="space-y-4">
+                            <div class="bg-orange-100 border-l-4 border-orange-500 p-4 rounded mb-4">
+                                <h5 class="font-bold text-orange-800">段落主旨</h5>
+                                <p class="text-sm text-orange-900">由樂轉悲。感嘆好景不常，無論動靜、取捨如何，最終都將面臨「死生亦大」的結局。</p>
+                            </div>
+                            <p class="text-lg leading-loose text-gray-800 font-serif bg-stone-50 p-4 rounded border-l-4 border-amber-500">
+                                夫人之相與，俯仰一世，或取諸懷抱，悟言一室之內，或因寄所託，放浪形骸之外。雖趣舍萬殊，靜躁不角，當其欣於所遇，暫得於己，快然自足，不知老之將至。及其所之既惓，情隨事遷，感慨係之矣。向之所欣，俛仰之間，已為陳跡，猶不能不以之興懷。況脩短隨化，終期於盡。古人云，死生亦大矣，豈不痛哉！
+                            </p>
+                            <div class="bg-white p-4 rounded border border-stone-200">
+                                <h4 class="font-bold mb-2 text-stone-700 flex items-center"><i data-lucide="book-open" class="w-4 h-4 mr-2"></i> 重點註釋</h4>
+                                <ul class="text-sm space-y-2 text-gray-600">
+                                    <li><span class="annotation-key">俯仰一世：</span>形容時間短暫。</li>
+                                    <li><span class="annotation-key">悟言：</span>面對面交談。</li>
+                                    <li><span class="annotation-key">放浪形骸：</span>放縱心意，不受世俗禮法拘束。</li>
+                                    <li><span class="annotation-key">趣舍萬殊：</span>趣（ㄑㄩ，通「趨」），指取捨、愛好不同。</li>
+                                    <li><span class="annotation-key">靜躁不同：</span>安靜與急躁的個性不同。</li>
+                                    <li><span class="annotation-key">所之既惓：</span>之，往、追求。惓，厭倦。指對所追求的事物感到厭倦。</li>
+                                    <li><span class="annotation-key">脩短隨化：</span>脩，長。指壽命長短聽憑造化安排。</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <!-- Translation -->
+                        <div class="space-y-4">
+                            <div class="bg-amber-50 p-6 rounded-lg h-full">
+                                <h4 class="font-bold mb-3 text-amber-800 border-b border-amber-200 pb-2">【完整語譯】</h4>
+                                <p class="text-gray-700 leading-relaxed mb-4">
+                                    人與人相處，短暫一生。有人喜歡與朋友一起抒發心聲抱負，在室內相聚暢談；有人藉著將情懷寄託於所喜愛的事物，言行放縱不受拘束。雖然人的處世態度各有取捨，個性也有安靜與躁動的不同，不過每當人們對遇到的事物感到欣喜，即使只是暫時的自得，也會感到喜悅及滿足，甚至不知老年即將到來。
+                                </p>
+                                <p class="text-gray-700 leading-relaxed">
+                                    等到他對所追求、喜愛的事物已感到厭倦，心情隨著世事變化而改變，感慨便隨之而來了。以前所感到快樂的事物，轉眼間已成為過去，尚且不能不因由這興發感觸，何況壽命長短隨造化安排，最終必有死亡的一天。古人說：「死生實在是件大事啊。」怎能不令人悲痛呢！
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paragraph 4 -->
+                <div id="para4" class="tab-content hidden">
+                    <h3 class="text-2xl calligraphy-font mb-4 border-b pb-2 text-stone-800">第四段：斥莊子之虛妄，明作序之主旨</h3>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <!-- Text & Annotations -->
+                        <div class="space-y-4">
+                            <div class="bg-orange-100 border-l-4 border-orange-500 p-4 rounded mb-4">
+                                <h5 class="font-bold text-orange-800">段落主旨</h5>
+                                <p class="text-sm text-orange-900">批判莊子「一死生」的虛無觀點，肯定生命的價值，並說明作序是為了與後世知音產生共鳴。</p>
+                            </div>
+                            <p class="text-lg leading-loose text-gray-800 font-serif bg-stone-50 p-4 rounded border-l-4 border-amber-500">
+                                每覽昔人興感之由，若合一契，未嘗不臨文嗟悼，不能喻之於懷。固知一死生為虛誕，齊彭殤為妄作，後之視今，亦猶今之視昔，悲夫！故列敘時人，錄其所述，雖世殊事異，所以興懷，其致一也。後之覽者，亦將有感於斯文。
+                            </p>
+                            <div class="bg-white p-4 rounded border border-stone-200">
+                                <h4 class="font-bold mb-2 text-stone-700 flex items-center"><i data-lucide="book-open" class="w-4 h-4 mr-2"></i> 重點註釋</h4>
+                                <ul class="text-sm space-y-2 text-gray-600">
+                                    <li><span class="annotation-key">若合一契：</span>好像符契一樣吻合。</li>
+                                    <li><span class="annotation-key">喻：</span>明白、理解（或作「開導」）。這裡指心裡無法釋懷。</li>
+                                    <li><span class="annotation-key">一死生：</span>把生和死看作一樣（莊子觀點）。</li>
+                                    <li><span class="annotation-key">齊彭殤：</span>把長壽的彭祖和短命夭折的人看作平等（莊子觀點）。</li>
+                                    <li><span class="annotation-key">虛誕、妄作：</span>虛妄荒誕、胡亂編造。</li>
+                                    <li><span class="annotation-key">致：</span>情趣、情致。</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <!-- Translation -->
+                        <div class="space-y-4">
+                            <div class="bg-amber-50 p-6 rounded-lg h-full">
+                                <h4 class="font-bold mb-3 text-amber-800 border-b border-amber-200 pb-2">【完整語譯】</h4>
+                                <p class="text-gray-700 leading-relaxed mb-4">
+                                    每當看到古人感慨的原因，都像符契一樣吻合，我總會對著文章嘆息，心裡無法釋懷。我本來就知道把生和死看作一樣是虛妄的，把長壽和短命看作等同是荒謬的。後人看現在，就像現在看古人一樣，可悲啊！
+                                </p>
+                                <p class="text-gray-700 leading-relaxed">
+                                    所以列出與會者，錄下他們所作的詩篇。縱使世事變遷，人們抒發的情懷是一樣的。後世讀者，也將對這篇文章產生感觸。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Calligraphy -->
+        <section id="calligraphy" class="scroll-mt-24 bg-stone-800 text-amber-50 p-8 rounded-xl shadow-2xl">
+            <div class="flex flex-col md:flex-row items-center gap-8">
+                <div class="md:w-1/3 text-center">
+                    <h2 class="text-4xl calligraphy-font mb-4 text-amber-400">天下第一行書</h2>
+                    <div class="bg-stone-700 p-4 rounded-lg">
+                        <p class="text-lg font-bold mb-2 text-amber-200">什麼是「序」？</p>
+                        <p class="text-sm text-gray-300 text-left leading-relaxed">
+                            序（敘），文體一種。用於說明著作緣由、內容體例。
+                            <br><span class="text-amber-400">● 書序：</span>如連橫《臺灣通史序》。
+                            <br><span class="text-amber-400">● 詩序：</span>如陶淵明《桃花源記》。
+                            <br><span class="text-amber-400">● 詩集序：</span>如本篇及李白《春夜宴從弟桃花園序》。
+                        </p>
+                    </div>
+                </div>
+                <div class="md:w-2/3">
+                    <h3 class="text-2xl font-bold mb-4 border-b border-stone-600 pb-2">藝術成就與特色</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i data-lucide="pen-tool" class="mr-3 text-amber-400 mt-1"></i>
+                            <div>
+                                <strong class="text-amber-200">率意任真：</strong>
+                                <span class="text-gray-300">王羲之酒酣耳熱之際，自由揮灑，不刻意講究技巧，筆勢變化萬千，如有神助。評論家稱其筆勢「飄若浮雲，矯若驚龍」。</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-lucide="type" class="mr-3 text-amber-400 mt-1"></i>
+                            <div>
+                                <strong class="text-amber-200">「之」字的變化：</strong>
+                                <span class="text-gray-300">全文324字中，共出現20多個「之」字，每一個的結構、筆法、神韻都不同，絕無雷同。</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-lucide="award" class="mr-3 text-amber-400 mt-1"></i>
+                            <div>
+                                <strong class="text-amber-200">天下三大行書：</strong>
+                                <span class="text-gray-300">王羲之《蘭亭集序》、顏真卿《祭姪文稿》、蘇軾《寒食帖》。</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-lucide="alert-circle" class="mr-3 text-amber-400 mt-1"></i>
+                            <div>
+                                <strong class="text-amber-200">真跡下落：</strong>
+                                <span class="text-gray-300">相傳被唐太宗帶入昭陵殉葬，世間僅存摹本（如神龍本）。</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Xiao Yi Story -->
+        <section id="story" class="scroll-mt-24">
+            <div class="text-center mb-10">
+                <span class="bg-stone-200 text-stone-800 px-3 py-1 rounded-full text-sm font-bold uppercase tracking-wide">第四部分</span>
+                <h2 class="text-3xl font-bold mt-4 mb-2">傳奇故事：蕭翼賺蘭亭</h2>
+                <p class="text-gray-600">何延之《蘭亭始末記》完整還原</p>
+            </div>
+
+            <div class="grid md:grid-cols-12 gap-8">
+                <!-- Left: The Story Timeline -->
+                <div class="md:col-span-7 relative border-l-4 border-amber-300 ml-4 md:ml-10 space-y-10">
+                    <!-- Step 1 -->
+                    <div class="relative pl-8">
+                        <div class="absolute -left-3 top-0 bg-stone-800 w-6 h-6 rounded-full border-4 border-amber-300"></div>
+                        <h3 class="font-bold text-xl text-stone-800">1. 太宗之願與房玄齡薦人</h3>
+                        <div class="mt-2 text-gray-700 text-sm bg-white p-4 rounded shadow-sm">
+                            <p class="mb-2">唐太宗酷愛王羲之書法，唯獨缺《蘭亭集序》。聽說在辯才和尚（王羲之七世孫智永的弟子）手中，多次召見，辯才總推說：「見過此序，但經戰亂不知下落。」</p>
+                            <p>太宗對群臣說：「朕夢寐以求右軍蘭亭帖，誰能用計從辯才手中取得，朕一定重賞。」尚書僕射房玄齡推薦<strong>梁元帝曾孫、監察御史蕭翼</strong>，稱其「多才善謀」擔當此任。</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="relative pl-8">
+                        <div class="absolute -left-3 top-0 bg-stone-800 w-6 h-6 rounded-full border-4 border-amber-300"></div>
+                        <h3 class="font-bold text-xl text-stone-800">2. 喬裝改扮，潛入永欣寺</h3>
+                        <div class="mt-2 text-gray-700 text-sm bg-white p-4 rounded shadow-sm">
+                            <p class="mb-2">蕭翼奏道：「若作公使去取是行不通的，請陛下給幾件王羲之父子的雜帖，讓我私自行動。」</p>
+                            <p>蕭翼換上黃衫，<strong>打扮成山東書生</strong>，隨商船來到山陰永欣寺。他選擇太陽快落山時入寺，裝作若無其事觀看壁畫，故意停步不前，引起辯才注意。辯才問：「何處施主光臨？」蕭翼答：「弟子是北方人，<strong>賣完蠶種</strong>順道遊歷聖寺。」</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="relative pl-8">
+                        <div class="absolute -left-3 top-0 bg-stone-800 w-6 h-6 rounded-full border-4 border-amber-300"></div>
+                        <h3 class="font-bold text-xl text-stone-800">3. 博取信任，詩酒唱和</h3>
+                        <div class="mt-2 text-gray-700 text-sm bg-white p-4 rounded shadow-sm">
+                            <p class="mb-2">當晚辯才邀蕭翼入房，兩人下棋撫琴、談天論地、評文述史，情投意合。辯才見蕭翼不凡，心生疑竇，<strong>酒後賦詩</strong>以探虛實。蕭翼當場和詩，消除了辯才疑慮。兩人相見恨晚，盡歡通宵。</p>
+                            <p>之後蕭翼往返兩三次，帶來美酒，辯才對其更是無話不說。</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="relative pl-8">
+                        <div class="absolute -left-3 top-0 bg-stone-800 w-6 h-6 rounded-full border-4 border-amber-300"></div>
+                        <h3 class="font-bold text-xl text-stone-800">4. 激將法：真假之辯</h3>
+                        <div class="mt-2 text-gray-700 text-sm bg-white p-4 rounded shadow-sm">
+                            <p class="mb-2">蕭翼閒談時說：「弟子自幼喜臨帖，珍藏幾件二王真跡。」隔日帶來梁元帝《識貢圖》和御府二王雜帖。</p>
+                            <p class="mb-2">辯才看後說：「<strong>真跡倒是真跡，可惜不是佳品。貧道有一真跡，頗不平常。</strong>」</p>
+                            <p class="font-semibold text-stone-900">蕭翼故意激將：「經戰亂哪還有蘭亭真跡？一定是贗品！」</p>
+                            <p>辯才中計，從<strong>屋樑檻內</strong>取出《蘭亭集序》給蕭翼看。蕭翼故意指著說是假的，兩人爭論不休。</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 5 -->
+                    <div class="relative pl-8">
+                        <div class="absolute -left-3 top-0 bg-stone-800 w-6 h-6 rounded-full border-4 border-amber-300"></div>
+                        <h3 class="font-bold text-xl text-stone-800">5. 智取墨寶，辯才之死</h3>
+                        <div class="mt-2 text-gray-700 text-sm bg-white p-4 rounded shadow-sm">
+                            <p class="mb-2">從此辯才不再將貼藏起，與蕭翼帶來的雜帖一起放在書桌上。一日辯才外出赴宴，蕭翼謊稱遺落物品，請小和尚開門，趁機將《蘭亭集序》及御府二王雜帖一併捲走，回京復命。</p>
+                            <p class="border-t pt-2 mt-2">
+                                <strong class="text-red-800">結局：</strong>
+                                <br>1. <strong>蕭翼：</strong>太宗大喜，升其為員外郎，賞賜金銀房舍。
+                                <br>2. <strong>辯才：</strong>犯欺君罪，因年邁獲免。太宗賜穀物三千石。辯才將賜物變賣，建造了一座<strong>三層寶塔</strong>，但因驚悸與失寶之痛，一年後病逝。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Art & Movie Info -->
+                <div class="md:col-span-5 space-y-6">
+                    <div class="bg-stone-200 p-6 rounded-lg">
+                        <h3 class="font-bold text-lg mb-2 text-stone-800">閻立本《蕭翼賺蘭亭圖》</h3>
+                        <p class="text-sm text-stone-700 mb-2">
+                            唐代畫家閻立本所作。描繪御史蕭翼洋洋得意，老和尚辯才張口結舌、失神落魄的神情。旁有二僕在茶爐上備茶。
+                        </p>
+                        <ul class="text-xs text-stone-600 list-disc pl-4">
+                            <li>現存三種宋代摹本（北京故宮、遼寧省博、台北故宮）。</li>
+                            <li>台北故宮藏本：絹本，縱27.4公分、橫64.7公分，仍保唐代古風。</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-stone-800 text-amber-50 p-6 rounded-lg">
+                        <h3 class="font-bold text-lg mb-2">李翰祥電影《風流韻事》</h3>
+                        <p class="text-xs text-gray-400 mb-2">1973年邵氏出品，全片由三個古代傳說組成：</p>
+                        <ul class="text-sm space-y-2 mb-4">
+                            <li><strong>奇字—賺蘭亭：</strong>岳華飾蕭翼，井淼飾辯才。</li>
+                            <li><strong>奇書—蕙蓮：</strong>《金瓶梅》中毒殺情節。</li>
+                            <li><strong>奇術—小神仙：</strong>江湖術士鬥法。</li>
+                        </ul>
+                        <div class="border-t border-gray-600 pt-2">
+                            <p class="text-sm font-bold text-amber-400">電影版結局改編（回馬槍）：</p>
+                            <p class="text-xs mt-1 leading-relaxed">
+                                電影最後五分之一有精彩反轉：辯才其實早就看破蕭翼用心，將計就計，給了蕭翼一幅<strong>假《蘭亭》</strong>。最後陪葬昭陵的其實是贗品。
+                                <br>這不但揶揄了唐太宗的有眼無珠，也展現了文人對抗朝廷的風骨。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Quiz -->
+        <section class="bg-stone-800 text-white p-8 rounded-xl shadow-2xl mt-12 mb-12">
+            <h2 class="text-2xl font-bold mb-6 flex items-center justify-center"><i data-lucide="graduation-cap" class="mr-2"></i> 隨堂小測驗</h2>
+            <div id="quiz-container" class="max-w-2xl mx-auto">
+                <!-- Question 1 -->
+                <div class="mb-8">
+                    <p class="font-bold text-lg mb-4">1. 王羲之在《蘭亭集序》中，對於莊子「一死生、齊彭殤」的看法是什麼？</p>
+                    <div class="space-y-2">
+                        <button class="quiz-option w-full text-left p-3 rounded bg-stone-700 hover:bg-stone-600 transition" onclick="checkAnswer(this, false)">非常贊同，認為這才是解脫之道。</button>
+                        <button class="quiz-option w-full text-left p-3 rounded bg-stone-700 hover:bg-stone-600 transition" onclick="checkAnswer(this, true)">認為是「虛誕」與「妄作」，反對虛無的生死觀。</button>
+                        <button class="quiz-option w-full text-left p-3 rounded bg-stone-700 hover:bg-stone-600 transition" onclick="checkAnswer(this, false)">文中未提及此觀點。</button>
+                    </div>
+                </div>
+                <!-- Question 2 -->
+                <div class="mb-8">
+                    <p class="font-bold text-lg mb-4">2. 蕭翼為了騙取蘭亭集序，偽裝成什麼身份？</p>
+                    <div class="space-y-2">
+                        <button class="quiz-option w-full text-left p-3 rounded bg-stone-700 hover:bg-stone-600 transition" onclick="checkAnswer(this, true)">賣蠶種的山東書生。</button>
+                        <button class="quiz-option w-full text-left p-3 rounded bg-stone-700 hover:bg-stone-600 transition" onclick="checkAnswer(this, false)">來自長安的朝廷欽差。</button>
+                        <button class="quiz-option w-full text-left p-3 rounded bg-stone-700 hover:bg-stone-600 transition" onclick="checkAnswer(this, false)">富有的絲綢商人。</button>
+                    </div>
+                </div>
+                <!-- Question 3 -->
+                <div class="mb-8">
+                    <p class="font-bold text-lg mb-4">3. 李翰祥電影《風流韻事》中，關於結局的改編是？</p>
+                    <div class="space-y-2">
+                        <button class="quiz-option w-full text-left p-3 rounded bg-stone-700 hover:bg-stone-600 transition" onclick="checkAnswer(this, false)">蕭翼最後出家當了和尚。</button>
+                        <button class="quiz-option w-full text-left p-3 rounded bg-stone-700 hover:bg-stone-600 transition" onclick="checkAnswer(this, false)">辯才和尚奮力抵抗被殺。</button>
+                        <button class="quiz-option w-full text-left p-3 rounded bg-stone-700 hover:bg-stone-600 transition" onclick="checkAnswer(this, true)">辯才識破計謀，給了蕭翼一幅贗品。</button>
+                    </div>
+                </div>
+            </div>
+            <div id="result-msg" class="text-center hidden mt-4 font-bold text-xl text-amber-400"></div>
+        </section>
+
+    </main>
+
+    <footer class="bg-stone-900 text-stone-400 py-8 text-center text-sm">
+        <p>資料來源：1122-小講座講義、蕭翼賺《蘭亭》PPT、蘭亭集序解讀PPT、圖像元素PPT</p>
+        <p class="mt-2">© 2025 蘭亭全集互動教案</p>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Smooth Scrolling
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Tab Functionality
+        function openTab(tabId) {
+            // Hide all contents
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.add('hidden'));
+            contents.forEach(content => content.classList.remove('block'));
+
+            // Deactivate all buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-stone-800', 'text-white');
+                btn.classList.add('bg-stone-200', 'text-stone-700');
+            });
+
+            // Show active content
+            document.getElementById(tabId).classList.remove('hidden');
+            document.getElementById(tabId).classList.add('block');
+
+            // Activate button
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.remove('bg-stone-200', 'text-stone-700');
+            activeBtn.classList.add('bg-stone-800', 'text-white');
+        }
+
+        // Quiz Logic
+        function checkAnswer(btn, isCorrect) {
+            const parent = btn.parentNode;
+            const buttons = parent.querySelectorAll('button');
+            
+            // Disable all buttons in this group
+            buttons.forEach(b => b.disabled = true);
+
+            if (isCorrect) {
+                btn.classList.remove('bg-stone-700', 'hover:bg-stone-600');
+                btn.classList.add('bg-green-600', 'text-white');
+                showToast("答對了！", "success");
+            } else {
+                btn.classList.remove('bg-stone-700', 'hover:bg-stone-600');
+                btn.classList.add('bg-red-600', 'text-white');
+                
+                // Highlight the correct one
+                buttons.forEach(b => {
+                    if (b.getAttribute('onclick').includes('true')) {
+                        b.classList.add('bg-green-600', 'text-white');
+                        b.classList.remove('bg-stone-700');
+                    }
+                });
+                showToast("答錯了，正確答案已標示。", "error");
+            }
+        }
+
+        function showToast(msg, type) {
+            const resultMsg = document.getElementById('result-msg');
+            resultMsg.textContent = msg;
+            resultMsg.classList.remove('hidden');
+            setTimeout(() => {
+                resultMsg.classList.add('hidden');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
